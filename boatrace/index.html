@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E1012" />
+  <meta name="description" content="完全オフライン対応 競艇マークシート点数シミュレーション＆1R〜12R収支管理アプリ v2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="競艇メモ" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./ui/styles.css" />
+  <title>競艇オフライン点数＆収支管理 v2</title>
+</head>
+<body>
+  <div id="morph-island" class="morph-island" role="status" aria-live="polite"></div>
+
+  <div id="app" class="app-shell">
+    <header id="header-root" class="sticky-header"></header>
+
+    <main class="main-content">
+      <!-- タブ1: 予想・買目（初期表示） -->
+      <div id="tab-forecast" class="tab-panel" data-tab-panel="forecast">
+        <section id="commentary-root" class="surface expand-card commentary-card"></section>
+        <section id="ticket-list-root" class="surface"></section>
+        <section id="result-panel-root" class="surface expand-card"></section>
+      </div>
+
+      <!-- タブ2: マークシート -->
+      <div id="tab-marksheet" class="tab-panel" data-tab-panel="marksheet" hidden>
+        <section id="marksheet-root" class="surface"></section>
+      </div>
+
+      <!-- タブ3: 12R収支 -->
+      <div id="tab-ledger" class="tab-panel" data-tab-panel="ledger" hidden>
+        <div id="ledger-view-root" class="ledger-view-stack"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 下部固定3タブ（Bottom Bar） -->
+  <nav id="bottom-nav-root" class="bottom-nav" aria-label="ボトムナビゲーション"></nav>
+
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
